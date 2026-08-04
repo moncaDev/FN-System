@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FNSystem</RootNamespace>
+    <AssemblyName>FNSystem</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\image\tatami.png"   Condition="Exists('Assets\image\tatami.png')" />
+    <Resource Include="Assets\image\combate.png"  Condition="Exists('Assets\image\combate.png')" />
+    <Resource Include="Assets\icons\back.png"     Condition="Exists('Assets\icons\back.png')" />
+    <Resource Include="Assets\icons\home.png"     Condition="Exists('Assets\icons\home.png')" />
+    <Resource Include="Assets\icons\config.png"   Condition="Exists('Assets\icons\config.png')" />
+    <Resource Include="Assets\icons\xbox.png"     Condition="Exists('Assets\icons\xbox.png')" />
+    <Resource Include="Assets\icons\sensor.png"   Condition="Exists('Assets\icons\sensor.png')" />
+    <Resource Include="Assets\icons\laptop.png"   Condition="Exists('Assets\icons\laptop.png')" />
+    <Resource Include="Assets\icons\suma.png"     Condition="Exists('Assets\icons\suma.png')" />
+    <Resource Include="Assets\icons\resta.png"    Condition="Exists('Assets\icons\resta.png')" />
+    <Resource Include="Assets\icons\play.png"     Condition="Exists('Assets\icons\play.png')" />
+    <Resource Include="Assets\icons\medikit.png"  Condition="Exists('Assets\icons\medikit.png')" />
+    <Resource Include="Assets\icons\menu.png"     Condition="Exists('Assets\icons\menu.png')" />
+    <Resource Include="Assets\icons\mx.png"       Condition="Exists('Assets\icons\mx.png')" />
+    <Resource Include="Assets\logo.png"           Condition="Exists('Assets\logo.png')" />
+    <Resource Include="Assets\icons\pelea.png"     Condition="Exists('Assets\icons\pelea.png')" />
+    <Resource Include="Assets\icons\combates.png"  Condition="Exists('Assets\icons\combates.png')" />
+  </ItemGroup>
+
+</Project>

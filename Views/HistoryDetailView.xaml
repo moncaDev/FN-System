@@ -1,0 +1,315 @@
+<UserControl x:Class="FNSystem.Views.HistoryDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:FNSystem.ViewModels"
+             mc:Ignorable="d"
+             FontFamily="Segoe UI"
+             d:DesignHeight="800" d:DesignWidth="1200"
+             d:DataContext="{d:DesignInstance Type=vm:HistoryDetailViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BaseStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Fondo -->
+        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Source>
+                <FormatConvertedBitmap Source="pack://application:,,,/Assets/image/tatami.png"
+                                       DestinationFormat="Gray8" />
+            </Image.Source>
+            <Image.Effect><BlurEffect Radius="8" /></Image.Effect>
+        </Image>
+        <Rectangle Fill="#D2060E1A" />
+
+        <Grid Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- ─── HEADER ─── -->
+            <Grid Grid.Row="0" Margin="40,28,40,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Botón volver -->
+                <Button Grid.Column="0"
+                        Command="{Binding GoBackCommand}"
+                        Cursor="Hand" Background="#22FFFFFF"
+                        BorderBrush="#33FFFFFF" BorderThickness="1"
+                        Width="46" Height="46" Padding="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="23" Padding="11">
+                                <Rectangle>
+                                    <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                    <Rectangle.OpacityMask>
+                                        <ImageBrush ImageSource="pack://application:,,,/Assets/icons/back.png" Stretch="Uniform" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock Text="Detalle del Combate"
+                               FontSize="28" FontWeight="Bold"
+                               Foreground="White" />
+                    <TextBlock Text="{Binding DateText}"
+                               FontSize="13" Foreground="#77FFFFFF" />
+                </StackPanel>
+
+                <Border Grid.Column="2" Background="#22FFFFFF"
+                        BorderBrush="#33FFFFFF" BorderThickness="1"
+                        CornerRadius="10" Padding="16,8"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="{Binding WinnerText}"
+                               FontSize="15" FontWeight="Bold"
+                               Foreground="#FFFFD740" />
+                </Border>
+            </Grid>
+
+            <!-- ─── CONTENIDO ─── -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="40,20,40,20">
+                <StackPanel>
+
+                    <!-- Gráfica de rounds -->
+                    <Border Background="#1AFFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                            CornerRadius="14" Padding="24,20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Puntos por Round"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#88FFFFFF"
+                                       Margin="0,0,0,16" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Round 1 -->
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                VerticalAlignment="Bottom" Height="130">
+                                        <StackPanel VerticalAlignment="Bottom" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding RedRound1}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FFFF8A80"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC880010"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding RedBar1}" />
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Text="{Binding BlueRound1}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FF82B1FF"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC002080"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding BlueBar1}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Rectangle Height="1" Fill="#33FFFFFF" Margin="0,2,0,4" />
+                                    <TextBlock Text="Round 1" FontSize="12"
+                                               Foreground="#66FFFFFF" HorizontalAlignment="Center" />
+                                </StackPanel>
+
+                                <!-- Round 2 -->
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                VerticalAlignment="Bottom" Height="130">
+                                        <StackPanel VerticalAlignment="Bottom" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding RedRound2}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FFFF8A80"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC880010"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding RedBar2}" />
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Text="{Binding BlueRound2}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FF82B1FF"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC002080"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding BlueBar2}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Rectangle Height="1" Fill="#33FFFFFF" Margin="0,2,0,4" />
+                                    <TextBlock Text="Round 2" FontSize="12"
+                                               Foreground="#66FFFFFF" HorizontalAlignment="Center" />
+                                </StackPanel>
+
+                                <!-- Round 3 -->
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                VerticalAlignment="Bottom" Height="130">
+                                        <StackPanel VerticalAlignment="Bottom" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding RedRound3}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FFFF8A80"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC880010"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding RedBar3}" />
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Text="{Binding BlueRound3}"
+                                                       FontSize="13" FontWeight="Bold"
+                                                       Foreground="#FF82B1FF"
+                                                       HorizontalAlignment="Center" />
+                                            <Border Width="28" Background="#CC002080"
+                                                    CornerRadius="4,4,0,0"
+                                                    Height="{Binding BlueBar3}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Rectangle Height="1" Fill="#33FFFFFF" Margin="0,2,0,4" />
+                                    <TextBlock Text="Round 3" FontSize="12"
+                                               Foreground="#66FFFFFF" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Leyenda -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                                <Border Width="12" Height="12" Background="#CC880010"
+                                        CornerRadius="2" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Record.RedName}" FontSize="12"
+                                           Foreground="#FFFF8A80" Margin="0,0,20,0" />
+                                <Border Width="12" Height="12" Background="#CC002080"
+                                        CornerRadius="2" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Record.BlueName}" FontSize="12"
+                                           Foreground="#FF82B1FF" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Estadísticas detalladas -->
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#1A880010"
+                                BorderBrush="#44880010" BorderThickness="1"
+                                CornerRadius="14" Padding="20,16">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Record.RedName}"
+                                           FontSize="16" FontWeight="Bold"
+                                           Foreground="#FFFF8A80" Margin="0,0,0,8" />
+                                <TextBlock Text="{Binding RedStatsText}"
+                                           FontSize="12" Foreground="#DDFFFFFF"
+                                           FontFamily="Consolas" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Background="#1A002080"
+                                BorderBrush="#44002080" BorderThickness="1"
+                                CornerRadius="14" Padding="20,16">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Record.BlueName}"
+                                           FontSize="16" FontWeight="Bold"
+                                           Foreground="#FF82B1FF" Margin="0,0,0,8" />
+                                <TextBlock Text="{Binding BlueStatsText}"
+                                           FontSize="12" Foreground="#DDFFFFFF"
+                                           FontFamily="Consolas" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Acciones -->
+                    <Border Background="#1AFFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                            CornerRadius="14" Padding="24,18">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                            <!-- Reanudar (solo si no completado) -->
+                            <Button Visibility="{Binding CanResume, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding ResumeCommand}"
+                                    Cursor="Hand" Margin="0,0,16,0"
+                                    Background="#BB1A7F3C"
+                                    BorderBrush="#8822A04E" BorderThickness="1">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="10" Padding="20,12">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Rectangle Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center">
+                                                    <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                                    <Rectangle.OpacityMask>
+                                                        <ImageBrush ImageSource="pack://application:,,,/Assets/icons/play.png" Stretch="Uniform" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <TextBlock Text="Reanudar combate"
+                                                           FontSize="14" FontWeight="SemiBold"
+                                                           Foreground="White" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#CC22A04E" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+
+                            <!-- Eliminar -->
+                            <Button Command="{Binding DeleteCommand}"
+                                    Cursor="Hand"
+                                    Background="#BB8B0000"
+                                    BorderBrush="#88CC0000" BorderThickness="1">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="10" Padding="20,12">
+                                            <TextBlock Text="Eliminar registro"
+                                                       FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="#FFFF8A80" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#CCAA0000" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

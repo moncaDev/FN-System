@@ -1,0 +1,257 @@
+<UserControl x:Class="FNSystem.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:FNSystem.ViewModels"
+             mc:Ignorable="d"
+             FontFamily="Segoe UI"
+             d:DesignHeight="800" d:DesignWidth="1200"
+             d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BaseStyles.xaml" />
+                <ResourceDictionary Source="/Resources/Converters.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <!-- Fondo: combate.png en escala de grises con desenfoque -->
+        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Source>
+                <FormatConvertedBitmap
+                    Source="pack://application:,,,/Assets/image/combate.png"
+                    DestinationFormat="Gray8" />
+            </Image.Source>
+            <Image.Effect>
+                <BlurEffect Radius="8" />
+            </Image.Effect>
+        </Image>
+        <Rectangle Fill="#C8060E18" />
+
+        <!-- Layout principal -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- ═══════════ HEADER ═══════════ -->
+            <StackPanel Grid.Row="0"
+                        Orientation="Horizontal"
+                        Margin="56,40,56,16"
+                        VerticalAlignment="Top">
+
+                <!-- Ícono back.png blanco (clic para volver) -->
+                <Button Command="{Binding DataContext.NavigateHomeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        Cursor="Hand"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        VerticalAlignment="Center"
+                        Margin="0,0,22,0"
+                        Padding="0">
+                    <Rectangle Width="48" Height="48"
+                               VerticalAlignment="Center">
+                        <Rectangle.Fill>
+                            <SolidColorBrush Color="White" />
+                        </Rectangle.Fill>
+                        <Rectangle.OpacityMask>
+                            <ImageBrush ImageSource="pack://application:,,,/Assets/icons/back.png"
+                                        Stretch="Uniform" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </Button>
+
+                <!-- Títulos -->
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="COMBATE"
+                               FontFamily="Segoe UI"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,2" />
+                    <TextBlock Text="opciones del marcador"
+                               FontFamily="Segoe UI"
+                               FontSize="38"
+                               FontWeight="Bold"
+                               Foreground="White" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- ═══════════ CONTENIDO: 3 COLUMNAS ═══════════ -->
+            <Grid Grid.Row="1" Margin="56,24,56,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ─── COLUMNA IZQUIERDA ─── -->
+                <StackPanel Grid.Column="0">
+                    <StackPanel Margin="0,0,0,44">
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Duración de round"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding RoundDuration, Converter={StaticResource SecondsToTime}}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <TextBlock Text="Tiempo de duración del round"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   Margin="0,0,0,10" />
+                        <Slider Minimum="0" Maximum="300"
+                                SmallChange="5" LargeChange="30"
+                                Value="{Binding RoundDuration, Mode=TwoWay}"
+                                Style="{StaticResource FNSliderStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,44">
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Descanso"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Rest, Converter={StaticResource SecondsToTime}}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <TextBlock Text="Tiempo de espera entre rounds"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   Margin="0,0,0,10" />
+                        <Slider Minimum="0" Maximum="120"
+                                SmallChange="5" LargeChange="10"
+                                Value="{Binding Rest, Mode=TwoWay}"
+                                Style="{StaticResource FNSliderStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,0">
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Tiempo médico"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding MedicalTime, Converter={StaticResource SecondsToTime}}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <TextBlock Text="Espera al activar tiempo médico (M)"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   Margin="0,0,0,10" />
+                        <Slider Minimum="0" Maximum="120"
+                                SmallChange="5" LargeChange="10"
+                                Value="{Binding MedicalTime, Mode=TwoWay}"
+                                Style="{StaticResource FNSliderStyle}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ─── COLUMNA CENTRAL ─── -->
+                <StackPanel Grid.Column="2">
+                    <StackPanel Margin="0,0,0,52">
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Coincidencia jueces"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding JudgeMatch, Converter={StaticResource SecondsToTime}}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <TextBlock Text="Tiempo que se espera coincidencia en marcación por parte de los mandos conectados"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10" />
+                        <Slider Minimum="0" Maximum="60"
+                                SmallChange="1" LargeChange="5"
+                                Value="{Binding JudgeMatch, Mode=TwoWay}"
+                                Style="{StaticResource FNSliderStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,44">
+                        <CheckBox Style="{StaticResource FNCheckBoxStyle}"
+                                  IsChecked="{Binding WinnerByDifference, Mode=TwoWay}"
+                                  Margin="0,0,0,6">
+                            <TextBlock Text="Ganador por diferencia"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                        </CheckBox>
+                        <TextBlock Text="Aplicar ganador de round por diferencia de doce puntos"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   TextWrapping="Wrap" Margin="0,4,50,0" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource FNCheckBoxStyle}"
+                                  IsChecked="{Binding PenaltyForGamJeoms, Mode=TwoWay}"
+                                  Margin="0,0,0,6">
+                            <TextBlock Text="Pena por GamJeoms"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="White" />
+                        </CheckBox>
+                        <TextBlock Text="Dar por ganador del combate al competidor contrario del que realice cinco GamJeoms"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextDescBrush}"
+                                   TextWrapping="Wrap" Margin="0,4,50,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ─── COLUMNA DERECHA ─── -->
+                <StackPanel Grid.Column="4">
+                    <CheckBox Style="{StaticResource FNCheckBoxStyle}"
+                              IsChecked="{Binding SingleControl, Mode=TwoWay}"
+                              Margin="0,0,0,6">
+                        <TextBlock Text="Solo un control"
+                                   FontSize="22" FontWeight="Bold"
+                                   Foreground="White" />
+                    </CheckBox>
+                    <TextBlock Text="Usar marcador únicamente con un mando (no se esperará coincidencia para aplicar puntaje)"
+                               FontSize="12"
+                               Foreground="{StaticResource TextDescBrush}"
+                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ═══════════ FOOTER: CONTINUAR ═══════════ -->
+            <Grid Grid.Row="2" Margin="56,24,56,36">
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Content="CONTINUAR"
+                        Style="{StaticResource ContinueButtonStyle}"
+                        Command="{Binding ContinueCommand}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

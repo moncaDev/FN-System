@@ -1,0 +1,275 @@
+<UserControl x:Class="FNSystem.Views.ConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:FNSystem.ViewModels"
+             xmlns:models="clr-namespace:FNSystem.Models"
+             mc:Ignorable="d"
+             FontFamily="Segoe UI"
+             d:DesignHeight="860" d:DesignWidth="1200"
+             d:DataContext="{d:DesignInstance Type=vm:ConfigViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BaseStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Fondo: tatami desenfocado -->
+        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Source>
+                <FormatConvertedBitmap Source="pack://application:,,,/Assets/image/tatami.png"
+                                       DestinationFormat="Gray8" />
+            </Image.Source>
+            <Image.Effect><BlurEffect Radius="8" /></Image.Effect>
+        </Image>
+        <Rectangle Fill="#D0060E18" />
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- ─── HEADER ─── -->
+            <Grid Grid.Row="0" Margin="40,28,40,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0"
+                        Command="{Binding DataContext.NavigateHomeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        Cursor="Hand" Background="#22FFFFFF"
+                        BorderBrush="#33FFFFFF" BorderThickness="1"
+                        Width="46" Height="46" Padding="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="23" Padding="11">
+                                <Rectangle>
+                                    <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                    <Rectangle.OpacityMask>
+                                        <ImageBrush ImageSource="pack://application:,,,/Assets/icons/back.png" Stretch="Uniform" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock Text="Configuración" FontSize="30" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Modo de arbitraje e historial de combates"
+                               FontSize="13" Foreground="#66FFFFFF" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ─── MODO DE ARBITRAJE ─── -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                        HorizontalAlignment="Center" Margin="0,24,0,0">
+
+                <Button Style="{StaticResource ModeCardButtonStyle}" Width="230" Margin="0,0,16,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Border Background="#22FFFFFF" CornerRadius="32" Width="64" Height="64"
+                                HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <Rectangle Margin="14">
+                                <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                <Rectangle.OpacityMask>
+                                    <ImageBrush ImageSource="pack://application:,,,/Assets/icons/xbox.png" Stretch="Uniform" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </Border>
+                        <TextBlock Text="Controles inalámbricos" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="White" HorizontalAlignment="Center"
+                                   TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ModeCardButtonStyle}" Width="230" Margin="0,0,16,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Border Background="#22FFFFFF" CornerRadius="32" Width="64" Height="64"
+                                HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <Rectangle Margin="14">
+                                <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                <Rectangle.OpacityMask>
+                                    <ImageBrush ImageSource="pack://application:,,,/Assets/icons/sensor.png" Stretch="Uniform" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </Border>
+                        <TextBlock Text="Sensores de petos" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="White" HorizontalAlignment="Center"
+                                   TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ModeCardButtonStyle}" Width="230">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Border Background="#22FFFFFF" CornerRadius="32" Width="64" Height="64"
+                                HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <Rectangle Margin="14">
+                                <Rectangle.Fill><SolidColorBrush Color="White" /></Rectangle.Fill>
+                                <Rectangle.OpacityMask>
+                                    <ImageBrush ImageSource="pack://application:,,,/Assets/icons/laptop.png" Stretch="Uniform" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </Border>
+                        <TextBlock Text="Teclas y Metacomandos" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="White" HorizontalAlignment="Center"
+                                   TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- ─── HISTORIAL DE COMBATES ─── -->
+            <Grid Grid.Row="2" Margin="40,20,40,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Título sección -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                    <Rectangle Width="3" Height="18" Fill="#FF1E90FF"
+                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="Historial de Combates"
+                               FontSize="16" FontWeight="Bold"
+                               Foreground="White" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Lista -->
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding Records}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type models:CombatRecord}">
+                            <Button Command="{Binding DataContext.OpenDetailCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}"
+                                    Cursor="Hand" Background="Transparent"
+                                    BorderThickness="0" Padding="0" Margin="0,0,0,8">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd"
+                                                Background="#16FFFFFF"
+                                                BorderBrush="#22FFFFFF" BorderThickness="1"
+                                                CornerRadius="12" Padding="18,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Indicador completado/incompleto -->
+                                                <Border Grid.Column="0"
+                                                        Width="8" Height="8"
+                                                        CornerRadius="4"
+                                                        VerticalAlignment="Center"
+                                                        Margin="0,0,14,0">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#FF4CAF50" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsCompleted}" Value="False">
+                                                                    <Setter Property="Background" Value="#FFFFA726" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                </Border>
+
+                                                <!-- Info -->
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="White">
+                                                        <Run Text="{Binding RedName}" Foreground="#FFFF8A80" />
+                                                        <Run Text=" vs " Foreground="#66FFFFFF" />
+                                                        <Run Text="{Binding BlueName}" Foreground="#FF82B1FF" />
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="11" Foreground="#66FFFFFF"
+                                                               Text="{Binding StartedAt, StringFormat='dd/MM/yyyy  HH:mm'}" />
+                                                </StackPanel>
+
+                                                <!-- Marcador -->
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                                            VerticalAlignment="Center" Margin="0,0,16,0">
+                                                    <TextBlock Text="{Binding RedFinalScore}"
+                                                               FontSize="20" FontWeight="Bold"
+                                                               Foreground="#FFFF8A80" />
+                                                    <TextBlock Text=" — " FontSize="16"
+                                                               Foreground="#44FFFFFF"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding BlueFinalScore}"
+                                                               FontSize="20" FontWeight="Bold"
+                                                               Foreground="#FF82B1FF" />
+                                                </StackPanel>
+
+                                                <!-- Ganador / Estado -->
+                                                <Border Grid.Column="3" CornerRadius="6" Padding="10,4"
+                                                        VerticalAlignment="Center">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#33FFD740" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsCompleted}" Value="False">
+                                                                    <Setter Property="Background" Value="#33FFA726" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock FontSize="11" FontWeight="SemiBold">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value="{Binding WinnerName}" />
+                                                                <Setter Property="Foreground" Value="#FFFFD740" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsCompleted}" Value="False">
+                                                                        <Setter Property="Text" Value="Incompleto" />
+                                                                        <Setter Property="Foreground" Value="#FFFFA726" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#44FFFFFF" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#30FFFFFF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+
+            <!-- Footer -->
+            <TextBlock Grid.Row="3" Text="FN System  ·  v1.0"
+                       FontSize="11" Foreground="#33FFFFFF"
+                       HorizontalAlignment="Center" Margin="0,8,0,16" />
+        </Grid>
+    </Grid>
+</UserControl>
